@@ -1,0 +1,9 @@
+sku,operation,expected_version,title,price_pence,stock
+P001,UPDATE,2,Desk lamp,3500,7
+P002,DELETE,1,,,
+P003,INSERT,0,Storage box,1900,12
+P007,UPDATE,1,USB hub,2500,14
+P010,UPDATE,0,Webcam,4900,6
+P012,INSERT,0,Day bag,4200,6
+P013,INSERT,0,,1000,2
+P014,DELETE,1,,,

@@ -1,0 +1,13 @@
+sku,operation,expected_version,title,price_pence,stock
+P001,UPDATE,1,Desk lamp,3500,10
+P002,UPDATE,1,Keyboard,5900,8
+P003,DELETE,1,,,
+P007,INSERT,0,USB hub,2500,14
+P004,UPDATE,1,Water bottle,1600,-2
+P008,INSERT,0,Desk mat,0,5
+P005,UPDATE,1,Notebook,1300,28
+P005,DELETE,1,,,
+P009,UPDATE,1,Unknown product,1000,3
+P006,UPDATE,2,Monitor stand,4600,5
+P010,INSERT,0,Webcam,4900,9
+P011,RENAME,0,Invalid action,500,3
