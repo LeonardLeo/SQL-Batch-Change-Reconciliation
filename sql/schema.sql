@@ -32,3 +32,6 @@ INSERT INTO products VALUES
  ('P001','Desk lamp',3200,12,1),('P002','Keyboard',5900,8,1),
  ('P003','Storage box',1800,20,1),('P004','Water bottle',1600,15,1),
  ('P005','Notebook',1200,30,1),('P006','Monitor stand',4500,6,1);
+-- Preserve revision history across deletion and subsequent re-creation.
+CREATE TABLE product_revisions(sku TEXT PRIMARY KEY, revision INTEGER NOT NULL CHECK(revision>=1)) STRICT;
+INSERT INTO product_revisions SELECT sku,version FROM products;

@@ -67,3 +67,12 @@ def test_version_and_deleted_row(db):
     assert s["details"][0]["after"]["version"]==3
     assert s["details"][1]["after"] is None
     assert s["details"][4]["reason"]=="stale_version"
+
+def test_recreation_never_reuses_revision(db):
+    apply_batch(db,"one",raw(1))
+    apply_batch(db,"two",raw(2))
+    product=next(r for r in inventory(db) if r["sku"]=="P003")
+    assert product["version"]==3
+    stale=b"sku,operation,expected_version,title,price_pence,stock\nP003,UPDATE,1,Storage box,2000,10\n"
+    assert apply_batch(db,"stale",stale)["details"][0]["reason"]=="stale_version"
+    assert db.execute("SELECT count(*) FROM products p JOIN product_revisions r USING(sku) WHERE p.version!=r.revision").fetchone()[0]==0

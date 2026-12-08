@@ -69,7 +69,9 @@ def evaluate(db,row,duplicates):
         expected=integer(row["expected_version"])
     except ValueError:
         return reject("invalid_version")
-    if op=="INSERT" and (before is not None or expected!=0):
+    revision=db.execute("SELECT revision FROM product_revisions WHERE sku=?",(sku,)).fetchone()
+    last_revision=revision[0] if revision else 0
+    if op=="INSERT" and (before is not None or expected!=last_revision):
         return reject("insert_conflict")
     if op!="INSERT" and before is None:
         return reject("missing_product")
@@ -79,6 +81,7 @@ def evaluate(db,row,duplicates):
         if any(row[k] for k in ("title","price_pence","stock")):
             return reject("unexpected_delete_fields")
         db.execute("DELETE FROM products WHERE sku=? AND version=?",(sku,expected))
+        db.execute("UPDATE product_revisions SET revision=revision+1 WHERE sku=?",(sku,))
         return "applied","deleted",before,None
     try:
         price,stock=integer(row["price_pence"]),integer(row["stock"])
@@ -88,12 +91,14 @@ def evaluate(db,row,duplicates):
         return reject("invalid_product_fields")
     title=row["title"]
     if op=="INSERT":
-        db.execute("INSERT INTO products VALUES (?,?,?,?,1)",(sku,title,price,stock))
+        db.execute("INSERT INTO products VALUES (?,?,?,?,?)",(sku,title,price,stock,last_revision+1))
+        db.execute("INSERT INTO product_revisions VALUES (?,?) ON CONFLICT(sku) DO UPDATE SET revision=excluded.revision",(sku,last_revision+1))
         return "applied","inserted",None,record(db,sku)
     if (title,price,stock)==(before["title"],before["price_pence"],before["stock"]):
         return "unchanged","same_values",before,before
     db.execute("UPDATE products SET title=?,price_pence=?,stock=?,version=version+1 WHERE sku=? AND version=?",
                (title,price,stock,sku,expected))
+    db.execute("UPDATE product_revisions SET revision=revision+1 WHERE sku=?",(sku,))
     return "applied","updated",before,record(db,sku)
 
 

@@ -1,0 +1,37 @@
+name: SQL reconciliation validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt playwright==1.51.0
+      - run: python -m pytest -q
+      - run: python pipeline.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python browser_check.py
+      - name: Export screenshot evidence
+        run: |
+          python - <<'PY'
+          import base64
+          from pathlib import Path
+          for path in sorted(Path("results/screenshots").glob("desktop-*.jpg")):
+              data=base64.b64encode(path.read_bytes()).decode("ascii")
+              for i in range(0,len(data),4096):
+                  print(f"EVIDENCE {path.name} {i//4096:04d} {data[i:i+4096]}")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reconciliation-report
+          path: results/
+          if-no-files-found: error
