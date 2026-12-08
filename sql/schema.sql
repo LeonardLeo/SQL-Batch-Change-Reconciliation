@@ -26,7 +26,7 @@ SELECT b.batch_id,b.rows_received,count(d.row_no) AS processed,
  sum(CASE WHEN d.status='unchanged' THEN 1 ELSE 0 END) AS unchanged
 FROM batches b LEFT JOIN decisions d USING(batch_id) GROUP BY b.batch_id,b.rows_received;
 CREATE VIEW change_ledger AS
-SELECT s.batch_id,s.row_no,s.sku,s.operation,d.status,d.reason,d.before_json,d.after_json
+SELECT s.batch_id,s.row_no,s.sku,s.operation,s.expected_version,s.title,s.price_pence,s.stock,d.status,d.reason,d.before_json,d.after_json
 FROM staging s JOIN decisions d USING(batch_id,row_no);
 INSERT INTO products VALUES
  ('P001','Desk lamp',3200,12,1),('P002','Keyboard',5900,8,1),

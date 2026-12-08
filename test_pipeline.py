@@ -76,3 +76,25 @@ def test_recreation_never_reuses_revision(db):
     stale=b"sku,operation,expected_version,title,price_pence,stock\nP003,UPDATE,1,Storage box,2000,10\n"
     assert apply_batch(db,"stale",stale)["details"][0]["reason"]=="stale_version"
     assert db.execute("SELECT count(*) FROM products p JOIN product_revisions r USING(sku) WHERE p.version!=r.revision").fetchone()[0]==0
+
+def test_submitted_values_retained(db):
+    result=apply_batch(db,"one",raw(1))
+    row=result["details"][4]
+    assert row["submitted"]["stock"]=="-2"
+    assert row["before"]==row["after"]
+
+
+def test_persistent_database(tmp_path):
+    file=tmp_path/"products.sqlite"
+    db=connect(file)
+    initialise(db)
+    apply_batch(db,"one",raw(1))
+    db.close()
+    db=connect(file)
+    try:
+        s=apply_batch(db,"two",raw(2),preview=True)
+        assert db.execute("SELECT count(*) FROM batches").fetchone()[0]==1
+        assert apply_batch(db,"two",raw(2))==s
+        assert len(inventory(db))==8
+    finally:
+        db.close()

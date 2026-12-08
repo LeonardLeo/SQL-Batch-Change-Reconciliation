@@ -109,6 +109,7 @@ def batch_result(db,batch_id):
         item=dict(r)
         for name in ("before_json","after_json"):
             item[name.removesuffix("_json")]=json.loads(item.pop(name))
+        item["submitted"]={k:item.pop(k) for k in ("expected_version","title","price_pence","stock")}
         details.append(item)
     return {"summary":summary,"details":details}
 
@@ -173,5 +174,28 @@ def run(output):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",type=Path,default=ROOT/"results")
+    parser.add_argument("--database",type=Path,help="Persistent demonstration database")
+    parser.add_argument("--init",action="store_true",help="Initialise a new database")
+    parser.add_argument("--batch",type=Path,help="CSV file to process")
+    parser.add_argument("--batch-id",help="Unique identifier for the batch")
+    parser.add_argument("--preview",action="store_true",help="Evaluate without committing")
     args=parser.parse_args()
-    run(args.output)
+    if args.database is None:
+        if args.init or args.batch or args.batch_id or args.preview:
+            parser.error("Specify --database for batch operations")
+        run(args.output)
+    elif args.init:
+        if args.database.exists() or args.batch or args.batch_id or args.preview:
+            parser.error("Initialisation requires a new database path only")
+        with connect(args.database) as db:
+            initialise(db)
+            db.close()
+    elif args.database.is_file() and args.batch and args.batch_id:
+        db=connect(args.database)
+        try:
+            result=apply_batch(db,args.batch_id,args.batch.read_bytes(),preview=args.preview)
+            print(json.dumps(result,indent=2))
+        finally:
+            db.close()
+    else:
+        parser.error("Provide an existing database, --batch and --batch-id")

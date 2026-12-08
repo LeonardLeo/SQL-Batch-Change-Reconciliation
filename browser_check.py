@@ -24,8 +24,12 @@ def run():
                     assert page.locator("#pageInfo").inner_text()=="1–6 of 7"
                     page.select_option("#row","7")
                     assert "duplicate sku" in page.locator(".status").inner_text()
+                    assert page.locator(".submitted").inner_text().find("1300")>=0
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(name,view)
                 page.screenshot(path=str(screenshots/f"{name}-{view}.jpg"),type="jpeg",quality=78,full_page=True)
+            assert page.locator(".stat strong").all_text_contents()==["20","8","10","2"]
+            assert page.locator("#batch").is_disabled()
+            page.click('button[data-view="overview"]')
             page.select_option("#batch","1")
             assert page.locator(".stat strong").all_text_contents()==["8","4","3","1"]
             assert not errors,errors
