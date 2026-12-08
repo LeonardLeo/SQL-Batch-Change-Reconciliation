@@ -1,0 +1,595 @@
+{
+  "synthetic": true,
+  "initial": [
+    {
+      "sku": "P001",
+      "title": "Desk lamp",
+      "price_pence": 3200,
+      "stock": 12,
+      "version": 1
+    },
+    {
+      "sku": "P002",
+      "title": "Keyboard",
+      "price_pence": 5900,
+      "stock": 8,
+      "version": 1
+    },
+    {
+      "sku": "P003",
+      "title": "Storage box",
+      "price_pence": 1800,
+      "stock": 20,
+      "version": 1
+    },
+    {
+      "sku": "P004",
+      "title": "Water bottle",
+      "price_pence": 1600,
+      "stock": 15,
+      "version": 1
+    },
+    {
+      "sku": "P005",
+      "title": "Notebook",
+      "price_pence": 1200,
+      "stock": 30,
+      "version": 1
+    },
+    {
+      "sku": "P006",
+      "title": "Monitor stand",
+      "price_pence": 4500,
+      "stock": 6,
+      "version": 1
+    }
+  ],
+  "final": [
+    {
+      "sku": "P001",
+      "title": "Desk lamp",
+      "price_pence": 3500,
+      "stock": 7,
+      "version": 3
+    },
+    {
+      "sku": "P003",
+      "title": "Storage box",
+      "price_pence": 1900,
+      "stock": 12,
+      "version": 3
+    },
+    {
+      "sku": "P004",
+      "title": "Water bottle",
+      "price_pence": 1600,
+      "stock": 15,
+      "version": 1
+    },
+    {
+      "sku": "P005",
+      "title": "Notebook",
+      "price_pence": 1200,
+      "stock": 30,
+      "version": 1
+    },
+    {
+      "sku": "P006",
+      "title": "Monitor stand",
+      "price_pence": 4500,
+      "stock": 6,
+      "version": 1
+    },
+    {
+      "sku": "P007",
+      "title": "USB hub",
+      "price_pence": 2500,
+      "stock": 14,
+      "version": 1
+    },
+    {
+      "sku": "P010",
+      "title": "Webcam",
+      "price_pence": 4900,
+      "stock": 9,
+      "version": 1
+    },
+    {
+      "sku": "P012",
+      "title": "Day bag",
+      "price_pence": 4200,
+      "stock": 6,
+      "version": 1
+    }
+  ],
+  "batches": [
+    {
+      "summary": {
+        "batch_id": "batch_001",
+        "rows_received": 12,
+        "processed": 12,
+        "applied": 4,
+        "rejected": 7,
+        "unchanged": 1
+      },
+      "details": [
+        {
+          "batch_id": "batch_001",
+          "row_no": 1,
+          "sku": "P001",
+          "operation": "UPDATE",
+          "status": "applied",
+          "reason": "updated",
+          "before": {
+            "sku": "P001",
+            "title": "Desk lamp",
+            "price_pence": 3200,
+            "stock": 12,
+            "version": 1
+          },
+          "after": {
+            "sku": "P001",
+            "title": "Desk lamp",
+            "price_pence": 3500,
+            "stock": 10,
+            "version": 2
+          },
+          "submitted": {
+            "expected_version": "1",
+            "title": "Desk lamp",
+            "price_pence": "3500",
+            "stock": "10"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 2,
+          "sku": "P002",
+          "operation": "UPDATE",
+          "status": "unchanged",
+          "reason": "same_values",
+          "before": {
+            "sku": "P002",
+            "title": "Keyboard",
+            "price_pence": 5900,
+            "stock": 8,
+            "version": 1
+          },
+          "after": {
+            "sku": "P002",
+            "title": "Keyboard",
+            "price_pence": 5900,
+            "stock": 8,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "1",
+            "title": "Keyboard",
+            "price_pence": "5900",
+            "stock": "8"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 3,
+          "sku": "P003",
+          "operation": "DELETE",
+          "status": "applied",
+          "reason": "deleted",
+          "before": {
+            "sku": "P003",
+            "title": "Storage box",
+            "price_pence": 1800,
+            "stock": 20,
+            "version": 1
+          },
+          "after": null,
+          "submitted": {
+            "expected_version": "1",
+            "title": "",
+            "price_pence": "",
+            "stock": ""
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 4,
+          "sku": "P007",
+          "operation": "INSERT",
+          "status": "applied",
+          "reason": "inserted",
+          "before": null,
+          "after": {
+            "sku": "P007",
+            "title": "USB hub",
+            "price_pence": 2500,
+            "stock": 14,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "0",
+            "title": "USB hub",
+            "price_pence": "2500",
+            "stock": "14"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 5,
+          "sku": "P004",
+          "operation": "UPDATE",
+          "status": "rejected",
+          "reason": "invalid_product_fields",
+          "before": {
+            "sku": "P004",
+            "title": "Water bottle",
+            "price_pence": 1600,
+            "stock": 15,
+            "version": 1
+          },
+          "after": {
+            "sku": "P004",
+            "title": "Water bottle",
+            "price_pence": 1600,
+            "stock": 15,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "1",
+            "title": "Water bottle",
+            "price_pence": "1600",
+            "stock": "-2"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 6,
+          "sku": "P008",
+          "operation": "INSERT",
+          "status": "rejected",
+          "reason": "invalid_product_fields",
+          "before": null,
+          "after": null,
+          "submitted": {
+            "expected_version": "0",
+            "title": "Desk mat",
+            "price_pence": "0",
+            "stock": "5"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 7,
+          "sku": "P005",
+          "operation": "UPDATE",
+          "status": "rejected",
+          "reason": "duplicate_sku_in_batch",
+          "before": {
+            "sku": "P005",
+            "title": "Notebook",
+            "price_pence": 1200,
+            "stock": 30,
+            "version": 1
+          },
+          "after": {
+            "sku": "P005",
+            "title": "Notebook",
+            "price_pence": 1200,
+            "stock": 30,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "1",
+            "title": "Notebook",
+            "price_pence": "1300",
+            "stock": "28"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 8,
+          "sku": "P005",
+          "operation": "DELETE",
+          "status": "rejected",
+          "reason": "duplicate_sku_in_batch",
+          "before": {
+            "sku": "P005",
+            "title": "Notebook",
+            "price_pence": 1200,
+            "stock": 30,
+            "version": 1
+          },
+          "after": {
+            "sku": "P005",
+            "title": "Notebook",
+            "price_pence": 1200,
+            "stock": 30,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "1",
+            "title": "",
+            "price_pence": "",
+            "stock": ""
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 9,
+          "sku": "P009",
+          "operation": "UPDATE",
+          "status": "rejected",
+          "reason": "missing_product",
+          "before": null,
+          "after": null,
+          "submitted": {
+            "expected_version": "1",
+            "title": "Unknown product",
+            "price_pence": "1000",
+            "stock": "3"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 10,
+          "sku": "P006",
+          "operation": "UPDATE",
+          "status": "rejected",
+          "reason": "stale_version",
+          "before": {
+            "sku": "P006",
+            "title": "Monitor stand",
+            "price_pence": 4500,
+            "stock": 6,
+            "version": 1
+          },
+          "after": {
+            "sku": "P006",
+            "title": "Monitor stand",
+            "price_pence": 4500,
+            "stock": 6,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "2",
+            "title": "Monitor stand",
+            "price_pence": "4600",
+            "stock": "5"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 11,
+          "sku": "P010",
+          "operation": "INSERT",
+          "status": "applied",
+          "reason": "inserted",
+          "before": null,
+          "after": {
+            "sku": "P010",
+            "title": "Webcam",
+            "price_pence": 4900,
+            "stock": 9,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "0",
+            "title": "Webcam",
+            "price_pence": "4900",
+            "stock": "9"
+          }
+        },
+        {
+          "batch_id": "batch_001",
+          "row_no": 12,
+          "sku": "P011",
+          "operation": "RENAME",
+          "status": "rejected",
+          "reason": "invalid_operation",
+          "before": null,
+          "after": null,
+          "submitted": {
+            "expected_version": "0",
+            "title": "Invalid action",
+            "price_pence": "500",
+            "stock": "3"
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "batch_id": "batch_002",
+        "rows_received": 8,
+        "processed": 8,
+        "applied": 4,
+        "rejected": 3,
+        "unchanged": 1
+      },
+      "details": [
+        {
+          "batch_id": "batch_002",
+          "row_no": 1,
+          "sku": "P001",
+          "operation": "UPDATE",
+          "status": "applied",
+          "reason": "updated",
+          "before": {
+            "sku": "P001",
+            "title": "Desk lamp",
+            "price_pence": 3500,
+            "stock": 10,
+            "version": 2
+          },
+          "after": {
+            "sku": "P001",
+            "title": "Desk lamp",
+            "price_pence": 3500,
+            "stock": 7,
+            "version": 3
+          },
+          "submitted": {
+            "expected_version": "2",
+            "title": "Desk lamp",
+            "price_pence": "3500",
+            "stock": "7"
+          }
+        },
+        {
+          "batch_id": "batch_002",
+          "row_no": 2,
+          "sku": "P002",
+          "operation": "DELETE",
+          "status": "applied",
+          "reason": "deleted",
+          "before": {
+            "sku": "P002",
+            "title": "Keyboard",
+            "price_pence": 5900,
+            "stock": 8,
+            "version": 1
+          },
+          "after": null,
+          "submitted": {
+            "expected_version": "1",
+            "title": "",
+            "price_pence": "",
+            "stock": ""
+          }
+        },
+        {
+          "batch_id": "batch_002",
+          "row_no": 3,
+          "sku": "P003",
+          "operation": "INSERT",
+          "status": "applied",
+          "reason": "inserted",
+          "before": null,
+          "after": {
+            "sku": "P003",
+            "title": "Storage box",
+            "price_pence": 1900,
+            "stock": 12,
+            "version": 3
+          },
+          "submitted": {
+            "expected_version": "2",
+            "title": "Storage box",
+            "price_pence": "1900",
+            "stock": "12"
+          }
+        },
+        {
+          "batch_id": "batch_002",
+          "row_no": 4,
+          "sku": "P007",
+          "operation": "UPDATE",
+          "status": "unchanged",
+          "reason": "same_values",
+          "before": {
+            "sku": "P007",
+            "title": "USB hub",
+            "price_pence": 2500,
+            "stock": 14,
+            "version": 1
+          },
+          "after": {
+            "sku": "P007",
+            "title": "USB hub",
+            "price_pence": 2500,
+            "stock": 14,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "1",
+            "title": "USB hub",
+            "price_pence": "2500",
+            "stock": "14"
+          }
+        },
+        {
+          "batch_id": "batch_002",
+          "row_no": 5,
+          "sku": "P010",
+          "operation": "UPDATE",
+          "status": "rejected",
+          "reason": "stale_version",
+          "before": {
+            "sku": "P010",
+            "title": "Webcam",
+            "price_pence": 4900,
+            "stock": 9,
+            "version": 1
+          },
+          "after": {
+            "sku": "P010",
+            "title": "Webcam",
+            "price_pence": 4900,
+            "stock": 9,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "0",
+            "title": "Webcam",
+            "price_pence": "4900",
+            "stock": "6"
+          }
+        },
+        {
+          "batch_id": "batch_002",
+          "row_no": 6,
+          "sku": "P012",
+          "operation": "INSERT",
+          "status": "applied",
+          "reason": "inserted",
+          "before": null,
+          "after": {
+            "sku": "P012",
+            "title": "Day bag",
+            "price_pence": 4200,
+            "stock": 6,
+            "version": 1
+          },
+          "submitted": {
+            "expected_version": "0",
+            "title": "Day bag",
+            "price_pence": "4200",
+            "stock": "6"
+          }
+        },
+        {
+          "batch_id": "batch_002",
+          "row_no": 7,
+          "sku": "P013",
+          "operation": "INSERT",
+          "status": "rejected",
+          "reason": "invalid_product_fields",
+          "before": null,
+          "after": null,
+          "submitted": {
+            "expected_version": "0",
+            "title": "",
+            "price_pence": "1000",
+            "stock": "2"
+          }
+        },
+        {
+          "batch_id": "batch_002",
+          "row_no": 8,
+          "sku": "P014",
+          "operation": "DELETE",
+          "status": "rejected",
+          "reason": "missing_product",
+          "before": null,
+          "after": null,
+          "submitted": {
+            "expected_version": "1",
+            "title": "",
+            "price_pence": "",
+            "stock": ""
+          }
+        }
+      ]
+    }
+  ]
+}
